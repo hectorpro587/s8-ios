@@ -1,0 +1,16 @@
+[package]
+name = "dreamtool"
+version = "0.1.0"
+edition = "2021"
+description = "One debug entry point for the Galaxy S8 (dreamlte) iOS port: boot log, panic, live console, ctl and phone staging"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+# No libudev: we open the console by path (/dev/ttyACM0), not by USB enumeration.
+serialport = { version = "4", default-features = false }
+
+[[bin]]
+name = "dreamtool"
+path = "src/main.rs"

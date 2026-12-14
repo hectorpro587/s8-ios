@@ -37,6 +37,8 @@
 !/xnuloader/
 !/qemu/
 !/tools/
+/tools/dreamtool/target/
+!/debug/
 !/userland/
 !/sysimage/
 !/xnu/
