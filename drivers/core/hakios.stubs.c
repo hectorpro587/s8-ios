@@ -443,3 +443,23 @@ void hakios_camera_quiesce(void) {}
 #ifndef HAKIOS_USB_GADGET
 void hakios_usb_diag_append(__unused const char *fmt, ...) {}
 #endif
+
+#ifndef HAKIOS_MALI
+/*
+ * hakios_keep() is the Mali driver's (drivers/gpu/mali/hakios.mali.c): a line of the kernel's own, kept and said
+ * again every minute. Audio, display and the other drivers call it whether or not the GPU is built, so without the
+ * Mali driver it is just a line on the console.
+ */
+extern int printf(const char *format, ...) __printflike(1, 2);
+extern int vprintf(const char *format, va_list ap) __printflike(1, 0);
+void
+hakios_keep(const char *format, ...)
+{
+	va_list ap;
+
+	va_start(ap, format);
+	(void)vprintf(format, ap);
+	va_end(ap);
+	(void)printf("\n");
+}
+#endif
